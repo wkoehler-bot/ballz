@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101124">
+  <meta name="description" content="Search Wesley's arcade for free-to-play computer games.">
+  <title>Wesley's Free Game Arcade</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101124;--panel:#1a1b35;--panel2:#222342;--text:#f7f4ff;--muted:#b7b6d2;--pink:#ff5fbc;--cyan:#62e8f2;--yellow:#ffe17a;--line:#39395f}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#383064 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}.wrap{width:min(1050px,calc(100% - 36px));margin:auto}
+    header{padding:22px 0}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.04em}.logo{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:linear-gradient(140deg,var(--pink),#8d71ff);box-shadow:0 0 25px #ff5fbc55;font-size:1.2rem}
+    .hero{padding:54px 0 70px;text-align:center}.kicker{color:var(--cyan);font-size:.77rem;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.hero h1{margin:13px auto 16px;max-width:760px;font-size:clamp(2.8rem,8vw,6.1rem);line-height:.96;letter-spacing:-.075em}.hero h1 span{color:var(--pink)}.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1.1rem}
+    .search{max-width:650px;margin:30px auto 0;padding:8px;display:flex;gap:8px;border:1px solid var(--line);border-radius:18px;background:#17182d;box-shadow:0 18px 55px #0005}.search input{min-width:0;flex:1;padding:13px 15px;border:0;outline:0;background:transparent;color:var(--text);font:inherit}.search input::placeholder{color:#9291b0}.search button{padding:0 20px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--pink),#a979ff);color:#171126;font:inherit;font-weight:900;cursor:pointer}.search button:focus-visible,.search input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.hint{margin-top:11px!important;font-size:.86rem!important}
+    .results{padding:28px 0 70px;scroll-margin-top:20px}.results-top{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.results h2{margin:0;font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-.05em}.count{color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game{overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--panel);transition:transform .18s,border-color .18s}.game:hover{transform:translateY(-4px);border-color:#7771b2}.cover{display:grid;min-height:145px;place-items:center;font-size:3.5rem;background:linear-gradient(135deg,#3b2864,#164553)}.game:nth-child(3n+2) .cover{background:linear-gradient(135deg,#61315c,#34436d)}.game:nth-child(3n) .cover{background:linear-gradient(135deg,#214d56,#53416d)}.game-info{padding:17px}.game-info h3{margin:0 0 5px;font-size:1.14rem}.game-info p{min-height:43px;margin:0;color:var(--muted);font-size:.91rem}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.tag{padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:#dcdbf2;font-size:.76rem}.free{color:var(--yellow)}.empty{grid-column:1/-1;padding:28px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center;background:#17182c}
+    .note{margin:0 0 54px;padding:17px 19px;border:1px solid #554f79;border-radius:16px;background:#1a1b35;color:var(--muted);font-size:.9rem}.note strong{color:var(--text)}footer{padding:24px 0 32px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding-top:35px}}@media(max-width:490px){.grid{grid-template-columns:1fr}.search{flex-direction:column;padding:10px}.search input{min-height:45px}.search button{min-height:46px}.results-top{align-items:start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap"><div class="brand"><span class="logo" aria-hidden="true">🎮</span> WESLEY'S ARCADE</div></header>
+  <main>
+    <section class="hero wrap" aria-labelledby="page-title">
+      <div class="kicker">The free-play game finder</div>
+      <h1 id="page-title">Type <span>Wesley.</span><br>Unlock the arcade.</h1>
+      <p>Search Wesley's collection of free-to-play computer games. Find a new world to explore, build, race, or battle your way through.</p>
+      <form class="search" id="search-form" role="search">
+        <input id="search-input" type="search" placeholder="Type Wesley to see the games…" aria-label="Search games" autocomplete="off">
+        <button type="submit">Find games ↗</button>
+      </form>
+      <p class="hint">A playful game directory—no downloads or computer scanning.</p>
+    </section>
+    <section class="results wrap" id="results" aria-live="polite" aria-atomic="false">
+      <div class="results-top"><h2 id="results-title">Ready when you are</h2><span class="count" id="results-count">Search for “Wesley” to open the arcade</span></div>
+      <div class="grid" id="game-grid"><div class="empty">Enter <strong>Wesley</strong> above and the free game collection will pop up here.</div></div>
+    </section>
+    <aside class="wrap note"><strong>About this page:</strong> Browsers can’t automatically list every game installed on a computer. This demo shows a curated selection of well-known free-to-play games; availability and system requirements can change, so check each game's official site before installing.</aside>
+  </main>
+  <footer><div class="wrap foot"><span>© <span id="year"></span> Wesley's Arcade</span><span>Play fair. Have fun.</span></div></footer>
+  <script>
+    const games = [
+      {name:'0 A.D.',emoji:'🏛️',genre:'Strategy',desc:'Build a civilization and lead it through history.',platform:'Windows · macOS · Linux',url:'https://play0ad.com/'},
+      {name:'Dota 2',emoji:'🛡️',genre:'MOBA',desc:'Team up for a deep, competitive fantasy battle.',platform:'Windows · macOS · Linux',url:'https://www.dota2.com/'},
+      {name:'Fortnite',emoji:'🏝️',genre:'Action',desc:'Drop into a colorful world of creative modes and action.',platform:'Windows',url:'https://www.fortnite.com/'},
+      {name:'League of Legends',emoji:'⚔️',genre:'MOBA',desc:'Choose a champion and compete with a team.',platform:'Windows · macOS',url:'https://www.leagueoflegends.com/'},
+      {name:'OpenTTD',emoji:'🚂',genre:'Simulation',desc:'Design and manage a growing transport network.',platform:'Windows · macOS · Linux',url:'https://www.openttd.org/'},
+      {name:'The Battle for Wesnoth',emoji:'🧙',genre:'Strategy',desc:'A turn-based fantasy strategy game with campaigns.',platform:'Windows · macOS · Linux',url:'https://www.wesnoth.org/'}
+    ];
+    const form=document.getElementById('search-form');
+    const input=document.getElementById('search-input');
+    const grid=document.getElementById('game-grid');
+    const title=document.getElementById('results-title');
+    const count=document.getElementById('results-count');
+    function render(){
+      const query=input.value.trim();
+      if(!/wesley/i.test(query)){
+        title.textContent='Ready when you are';
+        count.textContent='Search for “Wesley” to open the arcade';
+        grid.innerHTML='<div class="empty">Type <strong>Wesley</strong> to pop up the game collection.</div>';
+        return;
+      }
+      title.textContent='The free-play collection';
+      count.textContent=games.length+' games in the arcade';
+      grid.innerHTML=games.map(game=>`<article class="game"><div class="cover" aria-hidden="true">${game.emoji}</div><div class="game-info"><h3>${game.name}</h3><p>${game.desc}</p><div class="tags"><span class="tag free">Free to play / open source</span><span class="tag">${game.genre}</span><span class="tag">${game.platform}</span></div><div style="margin-top:15px"><a class="tag" href="${game.url}" target="_blank" rel="noopener noreferrer">Official game site ↗</a></div></div></article>`).join('');
+      document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    form.addEventListener('submit',event=>{event.preventDefault();render()});
+    input.addEventListener('input',()=>{if(input.value.trim()==='')render()});
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
